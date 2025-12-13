@@ -1,0 +1,188 @@
+#!/bin/bash
+
+################################################################################
+# Database Backup Script
+# Supports: MySQL, PostgreSQL, MongoDB
+# Usage: ./db-backup.sh <db-type> <db-name> <backup-dir>
+################################################################################
+
+set -e
+
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# Parameters
+DB_TYPE="$1"
+DB_NAME="$2"
+BACKUP_DIR="$3"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+
+# Validate parameters
+if [ -z "$DB_TYPE" ] || [ -z "$DB_NAME" ] || [ -z "$BACKUP_DIR" ]; then
+    echo -e "${RED}Usage: $0 <db-type> <db-name> <backup-dir>${NC}"
+    echo -e "${YELLOW}Supported DB types: mysql, postgresql, mongodb${NC}"
+    exit 1
+fi
+
+# Create backup directory
+mkdir -p "$BACKUP_DIR"
+
+echo -e "\n${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"
+echo -e "${BLUE}║                                                              ║${NC}"
+echo -e "${BLUE}║          💾 DATABASE BACKUP - STARTING 💾                   ║${NC}"
+echo -e "${BLUE}║                                                              ║${NC}"
+echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}\n"
+
+echo -e "${GREEN}Database Type:${NC} $DB_TYPE"
+echo -e "${GREEN}Database Name:${NC} $DB_NAME"
+echo -e "${GREEN}Backup Directory:${NC} $BACKUP_DIR"
+echo -e "${GREEN}Timestamp:${NC} $TIMESTAMP\n"
+
+# Backup based on database type
+case "$DB_TYPE" in
+    mysql)
+        echo -e "${YELLOW}📊 Backing up MySQL database...${NC}"
+        BACKUP_FILE="$BACKUP_DIR/${DB_NAME}_mysql_${TIMESTAMP}.sql.gz"
+        
+        if command -v mysqldump &> /dev/null; then
+            mysqldump --single-transaction --routines --triggers \
+                      --databases "$DB_NAME" | gzip > "$BACKUP_FILE"
+            echo -e "${GREEN}✅ MySQL backup completed${NC}"
+        else
+            echo -e "${RED}❌ mysqldump not found${NC}"
+            exit 1
+        fi
+        ;;
+        
+    postgresql)
+        echo -e "${YELLOW}📊 Backing up PostgreSQL database...${NC}"
+        BACKUP_FILE="$BACKUP_DIR/${DB_NAME}_postgresql_${TIMESTAMP}.sql.gz"
+        
+        if command -v pg_dump &> /dev/null; then
+            pg_dump "$DB_NAME" | gzip > "$BACKUP_FILE"
+            echo -e "${GREEN}✅ PostgreSQL backup completed${NC}"
+        else
+            echo -e "${RED}❌ pg_dump not found${NC}"
+            exit 1
+        fi
+        ;;
+        
+    mongodb)
+        echo -e "${YELLOW}📊 Backing up MongoDB database...${NC}"
+        BACKUP_DIR_MONGO="$BACKUP_DIR/${DB_NAME}_mongodb_${TIMESTAMP}"
+        BACKUP_FILE="${BACKUP_DIR_MONGO}.tar.gz"
+        
+        if command -v mongodump &> /dev/null; then
+            mongodump --db="$DB_NAME" --out="$BACKUP_DIR_MONGO" --quiet
+            tar -czf "$BACKUP_FILE" -C "$BACKUP_DIR" "$(basename "$BACKUP_DIR_MONGO")"
+            rm -rf "$BACKUP_DIR_MONGO"
+            echo -e "${GREEN}✅ MongoDB backup completed${NC}"
+        else
+            echo -e "${RED}❌ mongodump not found${NC}"
+            exit 1
+        fi
+        ;;
+        
+    *)
+        echo -e "${RED}❌ Unsupported database type: $DB_TYPE${NC}"
+        echo -e "${YELLOW}Supported types: mysql, postgresql, mongodb${NC}"
+        exit 1
+        ;;
+esac
+
+# Get backup size
+BACKUP_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)
+
+# Create manifest
+MANIFEST_FILE="${BACKUP_FILE}.manifest.txt"
+cat > "$MANIFEST_FILE" << EOF
+╔══════════════════════════════════════════════════════════════╗
+║              DATABASE BACKUP MANIFEST                        ║
+╚══════════════════════════════════════════════════════════════╝
+
+Backup Information:
+-------------------
+Database Type:    $DB_TYPE
+Database Name:    $DB_NAME
+Backup File:      $BACKUP_FILE
+Backup Size:      $BACKUP_SIZE
+Timestamp:        $TIMESTAMP
+Created:          $(date)
+
+Restoration Instructions:
+-------------------------
+EOF
+
+case "$DB_TYPE" in
+    mysql)
+        cat >> "$MANIFEST_FILE" << EOF
+1. Decompress the backup:
+   gunzip ${BACKUP_FILE}
+
+2. Restore the database:
+   mysql $DB_NAME < ${BACKUP_FILE%.gz}
+
+   Or with credentials:
+   mysql -u username -p $DB_NAME < ${BACKUP_FILE%.gz}
+EOF
+        ;;
+    postgresql)
+        cat >> "$MANIFEST_FILE" << EOF
+1. Decompress the backup:
+   gunzip ${BACKUP_FILE}
+
+2. Restore the database:
+   psql $DB_NAME < ${BACKUP_FILE%.gz}
+
+   Or with credentials:
+   psql -U username -d $DB_NAME < ${BACKUP_FILE%.gz}
+EOF
+        ;;
+    mongodb)
+        cat >> "$MANIFEST_FILE" << EOF
+1. Extract the backup:
+   tar -xzf ${BACKUP_FILE}
+
+2. Restore the database:
+   mongorestore --db $DB_NAME $(basename ${BACKUP_FILE%.tar.gz})
+EOF
+        ;;
+esac
+
+cat >> "$MANIFEST_FILE" << EOF
+
+Checksum:
+---------
+MD5: $(md5sum "$BACKUP_FILE" | cut -d' ' -f1)
+
+Notes:
+------
+- Always test backups before relying on them
+- Store backups in a secure location
+- Keep multiple backup versions
+- Verify backup integrity regularly
+
+Generated by: Ultimate Testing Suite v5.0
+EOF
+
+echo -e "\n${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"
+echo -e "${BLUE}║                   BACKUP SUMMARY                             ║${NC}"
+echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}\n"
+echo -e "${GREEN}📁 Backup File:${NC}"
+echo -e "   $BACKUP_FILE"
+echo -e "\n${GREEN}📊 Backup Size:${NC} $BACKUP_SIZE"
+echo -e "${GREEN}📄 Manifest:${NC} $MANIFEST_FILE\n"
+
+echo -e "${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"
+echo -e "${BLUE}║                                                              ║${NC}"
+echo -e "${BLUE}║        ✅ DATABASE BACKUP COMPLETED SUCCESSFULLY ✅          ║${NC}"
+echo -e "${BLUE}║                                                              ║${NC}"
+echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}\n"
+
+# Output the backup file path for scripting
+echo "$BACKUP_FILE"
+

@@ -1,0 +1,68 @@
+version: '3.8'
+
+# Development Docker Compose
+# Usage: docker-compose -f docker-compose.dev.yml up
+
+services:
+  # Backend API Service (Development)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dependencies
+    container_name: security-dashboard-backend-dev
+    ports:
+      - "1005:1005"
+    environment:
+      - NODE_ENV=development
+      - PORT=1005
+      - FRONTEND_URL=http://localhost:1051
+      - DATABASE_TYPE=sqlite
+      - DATABASE_PATH=/app/database/test_results.db
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/database:/app/database
+      - ./backend/reports:/app/reports
+      - ./backend/logs:/app/logs
+    command: npm run dev
+    restart: unless-stopped
+    networks:
+      - security-dashboard-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1005/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL Database (Development)
+  postgres:
+    image: postgres:16-alpine
+    container_name: security-dashboard-postgres-dev
+    environment:
+      - POSTGRES_DB=security_dashboard_dev
+      - POSTGRES_USER=dashboard_user
+      - POSTGRES_PASSWORD=dashboard_pass
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ./backend/database/init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - security-dashboard-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dashboard_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_dev_data:
+    driver: local
+
+networks:
+  security-dashboard-network:
+    driver: bridge
+

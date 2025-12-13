@@ -1,0 +1,90 @@
+﻿version: '3.8'
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    container_name: security-dashboard-backend
+    ports:
+      - "1005:1005"
+    environment:
+      - NODE_ENV=production
+      - PORT=1005
+      - FRONTEND_URL=http://localhost:1051
+      - DATABASE_TYPE=${DATABASE_TYPE:-sqlite}
+      - DATABASE_PATH=/app/database/test_results.db
+      - POSTGRES_HOST=${POSTGRES_HOST:-postgres}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_DB=${POSTGRES_DB:-security_dashboard}
+      - POSTGRES_USER=${POSTGRES_USER:-dashboard_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dashboard_pass}
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:1051}
+    volumes:
+      - ./backend/database:/app/database
+      - ./backend/reports:/app/reports
+      - ./backend/logs:/app/logs
+      - ./backend/comparisons:/app/comparisons
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - security-dashboard-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1005/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # PostgreSQL Database (Optional)
+  postgres:
+    image: postgres:16-alpine
+    container_name: security-dashboard-postgres
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-security_dashboard}
+      - POSTGRES_USER=${POSTGRES_USER:-dashboard_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dashboard_pass}
+      - POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - security-dashboard-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dashboard_user} -d ${POSTGRES_DB:-security_dashboard}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Frontend Service (Optional - if you want to containerize frontend)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: security-dashboard-frontend
+    ports:
+      - "1051:1051"
+    environment:
+      - VITE_API_URL=http://localhost:1005/api
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - security-dashboard-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  security-dashboard-network:
+    driver: bridge

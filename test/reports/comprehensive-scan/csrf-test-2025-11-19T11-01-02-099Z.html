@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSRF Protection Test Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 30px; }
+        .summary-card { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; border-left: 4px solid #667eea; }
+        .summary-card h3 { color: #666; font-size: 0.9em; margin-bottom: 10px; text-transform: uppercase; }
+        .summary-card .value { font-size: 2em; font-weight: bold; color: #333; }
+        .grade-card { background: #ff4444; color: white; border-left-color: #ff4444; }
+        .grade-card .value { font-size: 3em; }
+        .tests { padding: 30px; }
+        .test-item { background: #f8f9fa; margin-bottom: 15px; padding: 20px; border-radius: 8px; border-left: 4px solid #ddd; }
+        .test-item.pass { border-left-color: #00C851; }
+        .test-item.fail { border-left-color: #ff4444; }
+        .test-item.warning { border-left-color: #ffbb33; }
+        .test-item.info { border-left-color: #4285F4; }
+        .test-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .test-name { font-weight: bold; font-size: 1.1em; }
+        .test-status { padding: 5px 15px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+        .status-pass { background: #00C851; color: white; }
+        .status-fail { background: #ff4444; color: white; }
+        .status-warning { background: #ffbb33; color: white; }
+        .status-info { background: #4285F4; color: white; }
+        .test-message { color: #666; line-height: 1.6; }
+        .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ CSRF Protection Test Report</h1>
+            <p>Target: https://gaaraseeds.com</p>
+            <p>Generated: 11/19/2025, 11:00:33 AM</p>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card grade-card">
+                <h3>Security Grade</h3>
+                <div class="value">F</div>
+            </div>
+            <div class="summary-card">
+                <h3>Score</h3>
+                <div class="value">33/100</div>
+            </div>
+            <div class="summary-card">
+                <h3>Tests Passed</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card">
+                <h3>Tests Failed</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card">
+                <h3>Warnings</h3>
+                <div class="value">2</div>
+            </div>
+        </div>
+
+        <div class="tests">
+            <h2 style="margin-bottom: 20px;">Test Results</h2>
+            
+                <div class="test-item warning">
+                    <div class="test-header">
+                        <span class="test-name">CSRF Token Presence</span>
+                        <span class="test-status status-warning">WARNING</span>
+                    </div>
+                    <div class="test-message">No forms found on page to test</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: low | 11/19/2025, 11:00:37 AM
+                    </div>
+                </div>
+            
+                <div class="test-item pass">
+                    <div class="test-header">
+                        <span class="test-name">CSRF Token Validation</span>
+                        <span class="test-status status-pass">PASS</span>
+                    </div>
+                    <div class="test-message">Endpoint /api/login properly validates CSRF tokens</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: high | 11/19/2025, 11:00:42 AM
+                    </div>
+                </div>
+            
+                <div class="test-item fail">
+                    <div class="test-header">
+                        <span class="test-name">SameSite Cookie</span>
+                        <span class="test-status status-fail">FAIL</span>
+                    </div>
+                    <div class="test-message">Some cookies missing SameSite attribute</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: high | 11/19/2025, 11:00:46 AM
+                    </div>
+                </div>
+            
+                <div class="test-item warning">
+                    <div class="test-header">
+                        <span class="test-name">Referer Validation</span>
+                        <span class="test-status status-warning">WARNING</span>
+                    </div>
+                    <div class="test-message">Could not verify Referer validation (may not be implemented)</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: low | 11/19/2025, 11:00:55 AM
+                    </div>
+                </div>
+            
+                <div class="test-item info">
+                    <div class="test-header">
+                        <span class="test-name">Custom Headers</span>
+                        <span class="test-status status-info">INFO</span>
+                    </div>
+                    <div class="test-message">No custom anti-CSRF headers detected</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: low | 11/19/2025, 11:00:58 AM
+                    </div>
+                </div>
+            
+                <div class="test-item info">
+                    <div class="test-header">
+                        <span class="test-name">Double Submit Cookie</span>
+                        <span class="test-status status-info">INFO</span>
+                    </div>
+                    <div class="test-message">Double submit cookie pattern not used</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999;">
+                        Severity: low | 11/19/2025, 11:01:02 AM
+                    </div>
+                </div>
+            
+        </div>
+
+        <div class="footer">
+            <p>Generated by Ultimate Testing Suite v4.0</p>
+            <p>CSRF Protection Test - Security Analysis</p>
+        </div>
+    </div>
+</body>
+</html>

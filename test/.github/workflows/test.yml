@@ -1,0 +1,210 @@
+name: Comprehensive Test Suite
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run daily at 2 AM
+    - cron: '0 2 * * *'
+
+jobs:
+  playwright-tests:
+    name: Playwright E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd test
+          npm ci
+      
+      - name: Install Playwright browsers
+        run: |
+          cd test
+          npx playwright install --with-deps
+      
+      - name: Start services
+        run: |
+          # TODO: Start your frontend on port 5502
+          # TODO: Start your backend on port 5002
+          echo "Services should be started here"
+      
+      - name: Run Playwright tests
+        run: |
+          cd test
+          npm run test:playwright
+      
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: playwright-report
+          path: test/reports/playwright/
+          retention-days: 30
+  
+  accessibility-tests:
+    name: Accessibility Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd test
+          npm ci
+      
+      - name: Install Playwright browsers
+        run: |
+          cd test
+          npx playwright install --with-deps chromium
+      
+      - name: Start services
+        run: |
+          # TODO: Start your frontend on port 5502
+          echo "Services should be started here"
+      
+      - name: Run accessibility tests
+        run: |
+          cd test
+          npm run test:a11y
+      
+      - name: Upload accessibility report
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: accessibility-report
+          path: test/reports/playwright/accessibility-report.json
+          retention-days: 30
+  
+  lighthouse-tests:
+    name: Lighthouse Performance Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd test
+          npm ci
+      
+      - name: Start services
+        run: |
+          # TODO: Start your frontend on port 5502
+          echo "Services should be started here"
+      
+      - name: Run Lighthouse CI
+        run: |
+          cd test
+          npm run test:lighthouse
+      
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: test/reports/lighthouse/
+          retention-days: 30
+  
+  load-tests:
+    name: k6 Load Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install k6
+      
+      - name: Start services
+        run: |
+          # TODO: Start your frontend on port 5502
+          # TODO: Start your backend on port 5002
+          echo "Services should be started here"
+      
+      - name: Run k6 smoke test
+        run: |
+          cd test
+          npm run test:k6:smoke
+      
+      - name: Upload k6 reports
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: k6-reports
+          path: test/reports/k6/
+          retention-days: 30
+  
+  security-tests:
+    name: OWASP ZAP Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Start services
+        run: |
+          # TODO: Start your frontend on port 5502
+          # TODO: Start your backend on port 5002
+          echo "Services should be started here"
+      
+      - name: Run ZAP baseline scan
+        run: |
+          cd test
+          mkdir -p reports/zap
+          
+          # Frontend scan
+          docker run --rm \
+            --network="host" \
+            -v $(pwd)/reports/zap:/zap/wrk:rw \
+            -t ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://localhost:5502 \
+            -r frontend-baseline.html \
+            -J frontend-baseline.json \
+            || true
+          
+          # Backend scan
+          docker run --rm \
+            --network="host" \
+            -v $(pwd)/reports/zap:/zap/wrk:rw \
+            -t ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://localhost:5002 \
+            -r backend-baseline.html \
+            -J backend-baseline.json \
+            || true
+      
+      - name: Upload ZAP reports
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: zap-reports
+          path: test/reports/zap/
+          retention-days: 30
+

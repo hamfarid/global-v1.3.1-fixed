@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-11-19T09:20:14.021Z",
+  "target": "https://gaaraseeds.com",
+  "tests": [
+    {
+      "test": "CORS Headers",
+      "status": "INFO",
+      "message": "No CORS headers (may be intentional)",
+      "severity": "low",
+      "timestamp": "2025-11-19T09:20:17.732Z"
+    },
+    {
+      "test": "Wildcard Origin",
+      "status": "INFO",
+      "message": "No CORS configured",
+      "severity": "low",
+      "timestamp": "2025-11-19T09:20:21.479Z"
+    },
+    {
+      "test": "Credentials",
+      "status": "PASS",
+      "message": "Credentials properly restricted",
+      "severity": "medium",
+      "timestamp": "2025-11-19T09:20:26.432Z"
+    },
+    {
+      "test": "Allowed Methods",
+      "status": "INFO",
+      "message": "No methods specified",
+      "severity": "low",
+      "timestamp": "2025-11-19T09:20:30.316Z"
+    },
+    {
+      "test": "Allowed Headers",
+      "status": "INFO",
+      "message": "No custom headers allowed",
+      "severity": "low",
+      "timestamp": "2025-11-19T09:20:35.270Z"
+    },
+    {
+      "test": "Preflight",
+      "status": "PASS",
+      "message": "Preflight handled correctly",
+      "severity": "medium",
+      "timestamp": "2025-11-19T09:20:41.956Z"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 2,
+    "failed": 0,
+    "warnings": 0
+  },
+  "grade": "F",
+  "score": 33
+}

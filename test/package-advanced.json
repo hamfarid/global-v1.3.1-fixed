@@ -1,0 +1,69 @@
+{
+  "name": "comprehensive-testing-suite-advanced",
+  "version": "2.0.0",
+  "description": "Advanced comprehensive testing suite with AI, penetration testing, and full reporting",
+  "scripts": {
+    "test": "npm run test:all",
+    "test:all": "npm run test:playwright && npm run test:lighthouse && npm run test:k6:smoke && npm run test:security",
+    
+    "test:playwright": "playwright test",
+    "test:playwright:ui": "playwright test --ui",
+    "test:playwright:debug": "playwright test --debug",
+    "test:playwright:report": "playwright show-report",
+    "test:a11y": "playwright test --grep @a11y",
+    
+    "test:lighthouse": "lhci autorun",
+    "test:lighthouse:mobile": "lhci autorun --config=lighthouse/configs/mobile.json",
+    
+    "test:k6": "k6 run k6/scenarios/load-test.js",
+    "test:k6:smoke": "k6 run k6/scenarios/smoke-test.js",
+    "test:k6:stress": "k6 run k6/scenarios/stress-test.js",
+    "test:k6:spike": "k6 run k6/scenarios/spike-test.js",
+    
+    "test:security": "npm run test:zap && npm run test:nuclei && npm run test:sqlmap",
+    "test:zap": "python3 zap/scripts/baseline-scan.py",
+    "test:zap:baseline": "python3 zap/scripts/baseline-scan.py",
+    "test:zap:full": "python3 zap/scripts/full-scan.py",
+    
+    "test:nuclei": "python3 pentest/scripts/nuclei-scan.py",
+    "test:sqlmap": "python3 pentest/scripts/sqlmap-scan.py",
+    "test:nikto": "python3 pentest/scripts/nikto-scan.py",
+    "test:wpscan": "python3 pentest/scripts/wpscan-scan.py",
+    
+    "test:ai": "node ai-testing/ai-test-runner.js",
+    "test:ai:generate": "node ai-testing/generate-tests.js",
+    "test:ai:analyze": "node ai-testing/analyze-results.js",
+    
+    "report:generate": "node reporting/generate-comprehensive-report.js",
+    "report:security": "node reporting/generate-security-report.js",
+    "report:performance": "node reporting/generate-performance-report.js",
+    "report:all": "npm run report:generate",
+    
+    "install:browsers": "playwright install --with-deps",
+    "install:tools": "bash scripts/install-tools.sh"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.8.3",
+    "@playwright/test": "^1.40.1",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "openai": "^4.20.1",
+    "anthropic": "^0.9.1",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.13.0",
+    "chart.js": "^4.4.1",
+    "chartjs-node-canvas": "^4.1.6",
+    "markdown-it": "^14.0.0",
+    "html-pdf-node": "^1.0.8"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.13.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
+

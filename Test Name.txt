@@ -1,0 +1,52 @@
+CSRF Protection Test
+XSS Detection Test
+CORS Configuration Test
+Session Management Test
+API Rate Limiting Test
+SSL/TLS Security Test
+DNS Security Test
+Email Security Test (SPF/DKIM/DMARC)
+Security Headers Best Practices Test
+Authorization / RBAC Test
+JWT Security Best Practices Test
+✅ Basic Security Test
+Username Enumeration Test
+Password Brute Force Test
+Database Penetration Test
+💉 SQLMap SQL Injection Test
+✅ Basic Performance Test
+Memory Profiling Test
+Database Performance Test
+CDN Performance Test
+🔍 Sublist3r Subdomain Enumeration
+🔍 Nmap Port Scan
+🔍 Nikto Web Server Scan
+⚡ RustScan Fast Port Scan
+🔬 Nuclei Template Scan
+🔍 OWASP Amass Subdomain Enumeration
+🕵️ theHarvester OSINT
+🔎 WhatWeb Fingerprinting
+🛡️ Wafw00f WAF Detection
+📚 Retire.js JS Vulnerabilities
+📁 Dirb Directory Scan
+🔨 Gobuster Brute Force
+⚡ FFuf Fast Fuzzing
+🔍 WPScan WordPress Security
+Playwright: Home Page Test
+Playwright: API Test
+Playwright: Console Errors Test
+Playwright: Dashboard Flow Test
+Playwright: Accessibility Test
+k6: Smoke Test
+k6: Load Test
+k6: Backend API Per-Endpoint Test
+k6: Soak Test (Long-Running)
+k6: Stress Test
+k6: Spike Test
+🔍 Nuclei: Basic Vulnerability Scan
+🔍 Nuclei: Advanced Vulnerability Scan
+🔍 Nuclei: Custom Templates Scan
+🔍 OWASP ZAP: Basic Security Scan
+🌐 Nmap: Network & Port Scan
+💉 SQLMap: SQL Injection Scan
+📡 Kismet: Wireless Network Scan

@@ -1,0 +1,33 @@
+# أوامر رفع المشروع إلى GitHub
+
+## الخطوة 1: إنشاء مستودع على GitHub
+- اذهب إلى https://github.com/new
+- اسم المستودع: ultimate-security-testing-dashboard
+- اختر Public أو Private
+- لا تضع علامة على "Initialize with README"
+- انقر "Create repository"
+
+## الخطوة 2: ربط المشروع ورفعه
+
+# استبدل YOUR_USERNAME باسم المستخدم الخاص بك على GitHub
+git remote add origin https://github.com/YOUR_USERNAME/ultimate-security-testing-dashboard.git
+
+# تغيير اسم الفرع
+git branch -M main
+
+# رفع الملفات
+git push -u origin main
+
+## إذا طُلب منك اسم المستخدم وكلمة المرور:
+# استخدم Personal Access Token ككلمة مرور
+# يمكنك إنشاؤه من: GitHub → Settings → Developer settings → Personal access tokens
+
+## للتحقق من الحالة:
+git status
+git remote -v
+
+## لإضافة تغييرات لاحقة:
+git add .
+git commit -m "Description of changes"
+git push origin main
+

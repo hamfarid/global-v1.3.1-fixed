@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-11-19T11:00:33.371Z",
+  "target": "https://gaaraseeds.com",
+  "tests": [
+    {
+      "test": "CSRF Token Presence",
+      "status": "WARNING",
+      "message": "No forms found on page to test",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:00:37.213Z"
+    },
+    {
+      "test": "CSRF Token Validation",
+      "status": "PASS",
+      "message": "Endpoint /api/login properly validates CSRF tokens",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:00:42.826Z"
+    },
+    {
+      "test": "SameSite Cookie",
+      "status": "FAIL",
+      "message": "Some cookies missing SameSite attribute",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:00:46.533Z"
+    },
+    {
+      "test": "Referer Validation",
+      "status": "WARNING",
+      "message": "Could not verify Referer validation (may not be implemented)",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:00:55.715Z"
+    },
+    {
+      "test": "Custom Headers",
+      "status": "INFO",
+      "message": "No custom anti-CSRF headers detected",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:00:58.321Z"
+    },
+    {
+      "test": "Double Submit Cookie",
+      "status": "INFO",
+      "message": "Double submit cookie pattern not used",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:01:02.095Z"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 1,
+    "failed": 1,
+    "warnings": 2
+  },
+  "grade": "F",
+  "score": 33
+}

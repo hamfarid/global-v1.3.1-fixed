@@ -1,0 +1,49 @@
+{
+  "timestamp": "2025-11-19T11:02:34.357Z",
+  "target": "https://gaaraseeds.com",
+  "tests": [
+    {
+      "test": "Basic Rate Limit",
+      "status": "ERROR",
+      "message": "Timeout",
+      "severity": "medium",
+      "timestamp": "2025-11-19T11:05:21.781Z"
+    },
+    {
+      "test": "Rate Limit Headers",
+      "status": "WARNING",
+      "message": "No rate limit headers found",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:05:29.357Z"
+    },
+    {
+      "test": "Burst Protection",
+      "status": "WARNING",
+      "message": "No burst protection detected",
+      "severity": "medium",
+      "timestamp": "2025-11-19T11:05:37.091Z"
+    },
+    {
+      "test": "Retry-After Header",
+      "status": "ERROR",
+      "message": "Timeout",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:11:58.554Z"
+    },
+    {
+      "test": "Endpoint Limits",
+      "status": "INFO",
+      "message": "No endpoint-specific limits detected",
+      "severity": "low",
+      "timestamp": "2025-11-19T11:12:10.308Z"
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "failed": 0,
+    "warnings": 2
+  },
+  "grade": "F",
+  "score": 20
+}

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 عارض التقارير - Reports Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .reports-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .reports-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-header:hover {
+            transform: translateX(-5px);
+        }
+
+        .category-header h3 {
+            font-size: 1.5em;
+        }
+
+        .category-header .count {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .tests-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .test-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .test-item:hover {
+            background: #e9ecef;
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .test-item .test-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .test-item .test-status {
+            color: #28a745;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .footer {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header fade-in">
+            <h1>📊 عارض التقارير الشامل</h1>
+            <p>Ultimate Security Testing Dashboard - Reports Viewer</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid fade-in">
+            <div class="stat-card">
+                <div class="icon">📦</div>
+                <div class="number" id="total-tests">53</div>
+                <div class="label">إجمالي الاختبارات</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">✅</div>
+                <div class="number" id="non-destructive">52</div>
+                <div class="label">اختبارات غير مدمرة</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">💣</div>
+                <div class="number" id="destructive">1</div>
+                <div class="label">اختبارات مدمرة</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🎯</div>
+                <div class="number">100%</div>
+                <div class="label">نسبة الاكتمال</div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div class="reports-section fade-in">
+            <h2>📋 قائمة الاختبارات الكاملة</h2>
+
+            <!-- Security Advanced -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🔐 اختبارات الأمان المتقدمة</h3>
+                    <span class="count">8 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ CSRF Protection Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ XSS Detection Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ CORS Configuration Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Session Management Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ API Rate Limiting Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Security Headers Best Practices Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Authorization / RBAC Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ JWT Security Best Practices Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Basic -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🔒 اختبارات الأمان الأساسية</h3>
+                    <span class="count">7 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ Basic Security Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Username Enumeration Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Password Brute Force Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Database Penetration Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ SQLMap SQL Injection</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ SSL/TLS Security Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ DNS Security Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reconnaissance -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🔎 اختبارات الاستطلاع والفحص</h3>
+                    <span class="count">10 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ Sublist3r Subdomain Enumeration</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ OWASP Amass Subdomain Enumeration</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ theHarvester OSINT</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ WhatWeb Fingerprinting</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Wafw00f WAF Detection</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ WPScan WordPress Security</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Dirb Directory Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Gobuster Brute Force</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ FFuf Fast Fuzzing</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Retire.js JS Vulnerabilities</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>⚡ اختبارات الأداء</h3>
+                    <span class="count">4 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ Basic Performance Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Memory Profiling Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Database Performance Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ CDN Performance Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- K6 Load Tests -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>📊 اختبارات الحمل K6</h3>
+                    <span class="count">6 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Smoke Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Load Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Backend API Per-Endpoint Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Soak Test (Long-Running)</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Stress Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ k6: Spike Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nuclei -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🔬 اختبارات Nuclei</h3>
+                    <span class="count">3 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ Nuclei: Basic Vulnerability Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Nuclei: Advanced Vulnerability Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Nuclei: Custom Templates Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playwright E2E -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🎭 اختبارات E2E وإمكانية الوصول</h3>
+                    <span class="count">5 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ Playwright: Home Page Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Playwright: API Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Playwright: Console Errors Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Playwright: Dashboard Flow Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Playwright: Accessibility Test</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Tools -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h3>🛠️ أدوات أخرى</h3>
+                    <span class="count">4 اختبارات</span>
+                </div>
+                <div class="tests-list">
+                    <div class="test-item">
+                        <div class="test-name">✅ OWASP ZAP: Basic Security Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Nmap: Network & Port Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ SQLMap: SQL Injection Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                    <div class="test-item">
+                        <div class="test-name">✅ Kismet: Wireless Network Scan</div>
+                        <div class="test-status">جاهز للتشغيل</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer fade-in">
+            <p>🎉 جميع الاختبارات جاهزة ومُتحقق منها! 🎉</p>
+            <p style="margin-top: 10px; color: #999;">Ultimate Security Testing Dashboard © 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll animation
+        document.querySelectorAll('.category-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const testsList = this.nextElementSibling;
+                testsList.style.display = testsList.style.display === 'none' ? 'grid' : 'none';
+            });
+        });
+
+        // Fetch live data from backend
+        async function loadLiveData() {
+            try {
+                const response = await fetch('http://localhost:4005/api/tests');
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('total-tests').textContent = data.tests.length;
+                    const nonDestructive = data.tests.filter(t => !t.isDestructive).length;
+                    const destructive = data.tests.filter(t => t.isDestructive).length;
+                    document.getElementById('non-destructive').textContent = nonDestructive;
+                    document.getElementById('destructive').textContent = destructive;
+                }
+            } catch (error) {
+                console.log('Using static data');
+            }
+        }
+
+        // Load data on page load
+        loadLiveData();
+    </script>
+</body>
+</html>
+

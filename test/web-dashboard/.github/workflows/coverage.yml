@@ -1,0 +1,57 @@
+name: Coverage Report
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: |
+        cd backend && npm ci
+        cd ../frontend && npm ci
+    
+    - name: Run backend tests with coverage
+      working-directory: ./backend
+      run: npm run test:coverage
+    
+    - name: Run frontend tests with coverage
+      working-directory: ./frontend
+      run: npm run test:coverage
+    
+    - name: Generate coverage badge
+      run: |
+        BACKEND_COV=$(node -e "const fs=require('fs'); const data=JSON.parse(fs.readFileSync('backend/tests/coverage/coverage-summary.json')); console.log(Math.round(data.total.lines.pct))")
+        FRONTEND_COV=$(node -e "const fs=require('fs'); const data=JSON.parse(fs.readFileSync('frontend/tests/coverage/coverage-summary.json')); console.log(Math.round(data.total.lines.pct))")
+        
+        echo "Backend Coverage: ${BACKEND_COV}%"
+        echo "Frontend Coverage: ${FRONTEND_COV}%"
+        
+        # Create coverage badges
+        echo "::set-output name=backend_coverage::$BACKEND_COV"
+        echo "::set-output name=frontend_coverage::$FRONTEND_COV"
+    
+    - name: Upload coverage reports
+      uses: codecov/codecov-action@v3
+      with:
+        files: |
+          backend/tests/coverage/lcov.info
+          frontend/tests/coverage/lcov.info
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: true
+

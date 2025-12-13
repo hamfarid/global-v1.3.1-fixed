@@ -1,0 +1,31 @@
+{
+  "timestamp": "2025-11-19T08:59:34.133Z",
+  "target": "https://gaaraseeds.com",
+  "tests": [
+    {
+      "test": "Cache Headers",
+      "status": "WARNING",
+      "message": "Partial caching headers",
+      "severity": "medium"
+    },
+    {
+      "test": "CDN Detection",
+      "status": "PASS",
+      "message": "CDN detected: server",
+      "severity": "medium"
+    },
+    {
+      "test": "Response Time",
+      "status": "WARNING",
+      "message": "Slow: 3136ms avg",
+      "severity": "medium"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "failed": 0
+  },
+  "grade": "C",
+  "score": 33
+}

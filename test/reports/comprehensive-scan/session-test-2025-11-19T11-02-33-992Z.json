@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-11-19T11:02:10.072Z",
+  "target": "https://gaaraseeds.com",
+  "tests": [
+    {
+      "test": "Session Cookies",
+      "status": "PASS",
+      "message": "1 session cookie(s) found",
+      "severity": "medium",
+      "timestamp": "2025-11-19T11:02:13.735Z"
+    },
+    {
+      "test": "HttpOnly Flag",
+      "status": "PASS",
+      "message": "All session cookies have HttpOnly flag",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:02:17.442Z"
+    },
+    {
+      "test": "Secure Flag",
+      "status": "PASS",
+      "message": "All session cookies have Secure flag (HTTPS)",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:02:21.357Z"
+    },
+    {
+      "test": "SameSite",
+      "status": "FAIL",
+      "message": "Session cookies missing SameSite - CSRF risk!",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:02:23.921Z"
+    },
+    {
+      "test": "Session Fixation",
+      "status": "PASS",
+      "message": "Session ID regenerated after login attempt",
+      "severity": "high",
+      "timestamp": "2025-11-19T11:02:29.935Z"
+    },
+    {
+      "test": "Session Timeout",
+      "status": "PASS",
+      "message": "Session cookies have expiration configured",
+      "severity": "medium",
+      "timestamp": "2025-11-19T11:02:33.992Z"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "warnings": 0
+  },
+  "grade": "A",
+  "score": 83
+}

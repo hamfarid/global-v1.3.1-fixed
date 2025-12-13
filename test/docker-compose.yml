@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: ./web-dashboard/backend
+      dockerfile: ../../Dockerfile
+    container_name: testing-backend
+    command: ["sh", "-c", "cd /app/web-dashboard/backend && npm install && node server.js"]
+    ports:
+      - "1001:3001"
+    volumes:
+      - ./:/app
+      - ./reports:/app/reports
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - testing-network
+
+  frontend:
+    build:
+      context: ./web-dashboard/frontend
+      dockerfile: ../../Dockerfile
+    container_name: testing-frontend
+    command: ["sh", "-c", "cd /app/web-dashboard/frontend && npm install && npm run dev"]
+    ports:
+      - "1051:1051"
+    volumes:
+      - ./:/app
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:1001/api
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1051"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - testing-network
+
+networks:
+  testing-network:
+    driver: bridge
+
+volumes:
+  reports:
+

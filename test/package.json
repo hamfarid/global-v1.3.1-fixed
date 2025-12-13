@@ -1,0 +1,49 @@
+{
+  "name": "comprehensive-testing-suite",
+  "version": "1.0.0",
+  "description": "Complete testing suite with Playwright, Axe, Lighthouse CI, k6, and OWASP ZAP",
+  "scripts": {
+    "test": "npm run test:all",
+    "test:all": "npm run test:playwright && npm run test:lighthouse && npm run test:k6 && npm run test:zap",
+    "test:playwright": "playwright test",
+    "test:playwright:ui": "playwright test --ui",
+    "test:playwright:debug": "playwright test --debug",
+    "test:playwright:headed": "playwright test --headed",
+    "test:playwright:report": "playwright show-report",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:lighthouse": "lhci autorun",
+    "test:lighthouse:collect": "lhci collect",
+    "test:lighthouse:assert": "lhci assert",
+    "test:k6": "k6 run k6/scenarios/load-test.js",
+    "test:k6:smoke": "k6 run k6/scenarios/smoke-test.js",
+    "test:k6:stress": "k6 run k6/scenarios/stress-test.js",
+    "test:k6:spike": "k6 run k6/scenarios/spike-test.js",
+    "test:zap": "python3 zap/scripts/run-zap-scan.py",
+    "test:zap:baseline": "python3 zap/scripts/baseline-scan.py",
+    "test:zap:full": "python3 zap/scripts/full-scan.py",
+    "install:browsers": "playwright install chromium firefox webkit",
+    "install:all": "npm install && npm run install:browsers",
+    "report:merge": "node utils/merge-reports.js",
+    "report:html": "node utils/generate-html-report.js",
+    "clean": "rm -rf reports/* playwright-report/* test-results/*"
+  },
+  "keywords": [
+    "testing",
+    "playwright",
+    "lighthouse",
+    "k6",
+    "zap",
+    "accessibility",
+    "performance",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.8.2",
+    "@lhci/cli": "^0.13.0",
+    "@playwright/test": "^1.57.0",
+    "dotenv": "^16.3.1",
+    "lighthouse": "^11.4.0"
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "config": {
+    "configFile": "D:\\APPS_AI\\Test Site\\global - V1.3\\test\\web-dashboard\\testing\\playwright.config.js",
+    "rootDir": "D:/APPS_AI/Test Site/global - V1.3/test/web-dashboard/testing/playwright-tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/APPS_AI/Test Site/global - V1.3/test/web-dashboard/testing/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/APPS_AI/Test Site/global - V1.3/test/web-dashboard/testing/playwright-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-dashboard-ui.spec.js",
+      "file": "01-dashboard-ui.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Dashboard UI",
+          "file": "01-dashboard-ui.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should load dashboard successfully",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-5a8212d4e31c3f1571ee",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "should display navigation tabs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-cd3c4e3bbfd7336dc7c9",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "should display test categories",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-1dacc8242febaa9a96d6",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "should display URL input field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-030baf2b119c8973ccca",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "should display test buttons",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-1dffddb1f17c3d4a143d",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "should have responsive layout",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-7529f98e5399e5c0c182",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "should load without console errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-32920cc092c738022004",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "should have proper meta tags",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-049bccf52a32c2729051",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "should load CSS styles",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-7936377cfcf4460f07ef",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 156,
+              "column": 3
+            },
+            {
+              "title": "should have accessible elements",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-60db7656fad578908528",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "should navigate between pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6be2a49a76ce3536cb6d-e16d881f0034e4ecc973",
+              "file": "01-dashboard-ui.spec.js",
+              "line": 184,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-test-execution.spec.js",
+      "file": "02-test-execution.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Test Execution",
+          "file": "02-test-execution.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should be able to enter target URL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-2f62c6cb846a426a4cd5",
+              "file": "02-test-execution.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "should display test list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-853f694f40385d53dc78",
+              "file": "02-test-execution.spec.js",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "should be able to click run button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-6be48f389e68d9afcd71",
+              "file": "02-test-execution.spec.js",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "should show output section",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-1af16ec10b7064161760",
+              "file": "02-test-execution.spec.js",
+              "line": 80,
+              "column": 3
+            },
+            {
+              "title": "should display test status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-85693a1a098e644e3294",
+              "file": "02-test-execution.spec.js",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "should handle invalid URL gracefully",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-af1a3025cc0247350d58",
+              "file": "02-test-execution.spec.js",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "should show loading state during test execution",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-644b62426adb7e1a54e0",
+              "file": "02-test-execution.spec.js",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "should be able to stop running test",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-b5bf99dccbb3dab75380",
+              "file": "02-test-execution.spec.js",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "should display test results",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-7d321aa28cf4f0d0af62",
+              "file": "02-test-execution.spec.js",
+              "line": 191,
+              "column": 3
+            },
+            {
+              "title": "should navigate to tests page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ffb99e47b04f1a124201-3f24bb3eec7366307c02",
+              "file": "02-test-execution.spec.js",
+              "line": 220,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-api-integration.spec.js",
+      "file": "03-api-integration.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API Integration",
+          "file": "03-api-integration.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should fetch test list from API",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-7841a999111e901090ab",
+              "file": "03-api-integration.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "should handle API errors gracefully",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-be232942dd825f1f3876",
+              "file": "03-api-integration.spec.js",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "should send correct data when running test",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-151c24fc54872971b661",
+              "file": "03-api-integration.spec.js",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "should handle network timeout",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-1008e43f5e85db9bcb24",
+              "file": "03-api-integration.spec.js",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "should display API response data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-23bae83d768a623ebc54",
+              "file": "03-api-integration.spec.js",
+              "line": 115,
+              "column": 3
+            },
+            {
+              "title": "should handle concurrent API requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-cc4ea04fbe9a4cc9d16c",
+              "file": "03-api-integration.spec.js",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "should retry failed requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-452ccbf9e34ca69d6fed",
+              "file": "03-api-integration.spec.js",
+              "line": 163,
+              "column": 3
+            },
+            {
+              "title": "should validate API response format",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "06a1657aa85642530e8f-6996259c2fb8f2888b19",
+              "file": "03-api-integration.spec.js",
+              "line": 185,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-12-13T12:44:21.294Z",
+    "duration": 110.09799999999996,
+    "expected": 0,
+    "skipped": 29,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

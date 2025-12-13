@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Ultimate Testing Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎯 Ultimate Testing Dashboard</h1>
+            <p>عرض وتحليل نتائج الاختبارات الشاملة</p>
+        </header>
+
+        <div class="controls">
+            <button onclick="loadReports()" class="btn btn-primary">🔄 تحديث التقارير</button>
+            <button onclick="exportPDF()" class="btn btn-secondary">📄 تصدير PDF</button>
+            <button onclick="compareReports()" class="btn btn-secondary">📊 مقارنة التقارير</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>إجمالي الاختبارات</h3>
+                <div class="stat-value" id="totalTests">0</div>
+            </div>
+            <div class="stat-card success">
+                <h3>نجح</h3>
+                <div class="stat-value" id="passedTests">0</div>
+            </div>
+            <div class="stat-card warning">
+                <h3>تحذيرات</h3>
+                <div class="stat-value" id="warningTests">0</div>
+            </div>
+            <div class="stat-card danger">
+                <h3>فشل</h3>
+                <div class="stat-value" id="failedTests">0</div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-card">
+                <h2>📊 توزيع نتائج الاختبارات</h2>
+                <canvas id="resultsChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>📈 الدرجات حسب الفئة</h2>
+                <canvas id="scoresChart"></canvas>
+            </div>
+        </div>
+
+        <div class="reports-section">
+            <h2>📋 التقارير الأخيرة</h2>
+            <div id="reportsList" class="reports-list">
+                <p class="loading">جاري تحميل التقارير...</p>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="comparisonSection" style="display: none;">
+            <h2>📊 مقارنة التقارير</h2>
+            <div id="comparisonChart"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

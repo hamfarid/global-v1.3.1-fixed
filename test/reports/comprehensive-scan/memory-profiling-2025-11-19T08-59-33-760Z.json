@@ -1,0 +1,82 @@
+{
+  "timestamp": "2025-11-19T08:58:33.442Z",
+  "target": "https://gaaraseeds.com",
+  "duration": 60,
+  "samples": [
+    {
+      "timestamp": "2025-11-19T08:58:37.446Z",
+      "requestNumber": 1,
+      "heapUsed": 5949088,
+      "heapTotal": 7192576,
+      "external": 1337264,
+      "rss": 53612544,
+      "heapDelta": 700672
+    },
+    {
+      "timestamp": "2025-11-19T08:58:46.958Z",
+      "requestNumber": 2,
+      "heapUsed": 5190384,
+      "heapTotal": 6144000,
+      "external": 1330178,
+      "rss": 52383744,
+      "heapDelta": 657264
+    },
+    {
+      "timestamp": "2025-11-19T08:58:54.610Z",
+      "requestNumber": 3,
+      "heapUsed": 5670448,
+      "heapTotal": 6144000,
+      "external": 1810903,
+      "rss": 53366784,
+      "heapDelta": 464728
+    },
+    {
+      "timestamp": "2025-11-19T08:59:02.954Z",
+      "requestNumber": 4,
+      "heapUsed": 5943248,
+      "heapTotal": 7716864,
+      "external": 1205995,
+      "rss": 52965376,
+      "heapDelta": 264408
+    },
+    {
+      "timestamp": "2025-11-19T08:59:11.782Z",
+      "requestNumber": 5,
+      "heapUsed": 6425520,
+      "heapTotal": 7716864,
+      "external": 1686744,
+      "rss": 53948416,
+      "heapDelta": 473880
+    },
+    {
+      "timestamp": "2025-11-19T08:59:20.456Z",
+      "requestNumber": 6,
+      "heapUsed": 6747584,
+      "heapTotal": 7979008,
+      "external": 1040399,
+      "rss": 53690368,
+      "heapDelta": 313352
+    },
+    {
+      "timestamp": "2025-11-19T08:59:28.733Z",
+      "requestNumber": 7,
+      "heapUsed": 7097560,
+      "heapTotal": 8241152,
+      "external": 910817,
+      "rss": 54099968,
+      "heapDelta": 341312
+    }
+  ],
+  "summary": {
+    "totalRequests": 7,
+    "avgHeapUsed": 6146261.714285715,
+    "minHeapUsed": 5190384,
+    "maxHeapUsed": 7097560,
+    "avgHeapDelta": 459373.71428571426,
+    "maxHeapDelta": 700672,
+    "memoryGrowth": 1148472,
+    "possibleLeak": false
+  },
+  "grade": "A+",
+  "score": 100
+}
